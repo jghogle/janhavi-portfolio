@@ -1,0 +1,402 @@
+// Central source of truth for the project showcase.
+// Front-page cards use `tagline` + `metrics`. The detail page renders the
+// gemini-code style sections: overview, approach, features, highlights,
+// impact, tech stack - plus a STAR breakdown.
+
+export const categories = [
+  "All",
+  "GenAI / LLM",
+  "Agentic AI",
+  "RAG",
+  "Computer Vision",
+  "Speech / ASR",
+  "Recommenders",
+];
+
+export const projects = [
+  {
+    slug: "policyassist-ai",
+    title: "PolicyAssist AI",
+    subtitle: "An intelligent regulatory guidance platform powered by Generative AI.",
+    category: "RAG",
+    tags: ["RAG", "Azure OpenAI", "FastAPI", "Qdrant", "AI Guardrails", "Azure"],
+    featured: true,
+    tagline:
+      "Built an enterprise-grade regulatory guidance platform combining Retrieval-Augmented Generation (RAG) and robust AI guardrails to serve over 25,000 daily natural language policy queries safely and efficiently.",
+    overview:
+      "Organizations and citizens often struggle to navigate complex government policies and regulatory documents. PolicyAssist AI was developed to simplify information access through natural language conversations. By combining Generative AI with enterprise-grade retrieval mechanisms, the platform delivers accurate, contextual, and trustworthy responses while maintaining security, scalability, and low response latency.",
+    approach:
+      "We designed a secure Retrieval-Augmented Generation (RAG) framework that grounds AI responses in verified policy documents. The system first understands user intent, retrieves the most relevant information from a curated knowledge base, and then generates context-aware responses. Multiple validation and security layers ensure reliability while minimizing hallucinations and prompt manipulation attempts.",
+    features: [
+      "Natural language interaction with complex policy documents.",
+      "Context-aware document retrieval for accurate responses.",
+      "AI guardrails to mitigate hallucinations and prompt injection attacks.",
+      "Source-grounded answers to improve transparency and trust.",
+      "High-performance architecture supporting large-scale usage.",
+      "Seamless cloud deployment with enterprise-grade reliability.",
+    ],
+    highlights: [
+      "Engineered a secure end-to-end RAG architecture for document ingestion.",
+      "Formulated robust prompt injection protection layers and custom input/output filtering boundaries.",
+      "Implemented dense semantic vector representation schemas optimized for highly technical regulatory texts.",
+      "Streamlined system context tracking to drastically improve multi-turn dialogue accuracy.",
+      "Integrated contextual fallback routines to prevent out-of-domain logical errors and hallucinations.",
+    ],
+    impact: [
+      "Served 25,000+ daily user queries with consistent performance.",
+      "Reduced information search effort from minutes to seconds.",
+      "Improved answer reliability through source-backed responses.",
+      "Enhanced user trust by reducing AI-generated inaccuracies.",
+      "Enabled scalable policy assistance without proportional growth in support resources.",
+    ],
+    techStack: [
+      { group: "AI & LLMs", items: ["Azure OpenAI", "RAG", "Prompt Engineering"] },
+      { group: "Backend & APIs", items: ["Python", "FastAPI"] },
+      { group: "Knowledge & Search", items: ["Qdrant", "Vector Search"] },
+      { group: "Cloud & Infrastructure", items: ["Microsoft Azure", "Docker"] },
+      { group: "Security & Monitoring", items: ["Prompt Injection Protection", "Logging", "Analytics"] },
+    ],
+    metrics: [
+      { label: "Daily user queries", value: "25,000+" },
+      { label: "Search effort", value: "Minutes → seconds" },
+      { label: "Answers", value: "Source-grounded" },
+    ],
+    star: [
+      "Situation: Navigating complex policy and regulatory documents was slow, inconsistent, and tribal-knowledge dependent.",
+      "Task: Deliver a secure, low-hallucination assistant that answers policy questions in natural language at scale.",
+      "Action: Built a secure RAG framework (Qdrant + Azure OpenAI) with prompt-injection protection, source-grounded answers, multi-turn context tracking, and contextual fallbacks, served via FastAPI on Azure.",
+      "Result: Served 25,000+ daily queries with consistent performance, cut search effort from minutes to seconds, and improved trust through source-backed responses.",
+    ],
+  },
+  {
+    slug: "ai-content-moderation",
+    title: "AI Content Moderation Platform",
+    subtitle: "Scalable multi-modal content safety system powered by AI-driven moderation and intelligent decision workflows.",
+    category: "Agentic AI",
+    tags: ["LangGraph", "Multi-Modal", "Llama 2", "LoRA", "GPTQ", "FastAPI"],
+    featured: true,
+    tagline:
+      "Built a production-scale AI moderation platform capable of reviewing over one million content submissions per day, combining multi-modal intelligence, explainable decision-making, and enterprise-grade reliability to create safer digital experiences.",
+    overview:
+      "As digital platforms grow, maintaining a safe and trustworthy environment becomes increasingly challenging. This project focused on automating content moderation across text, images, audio, and video while ensuring speed, accuracy, and policy compliance. By combining specialized AI models with an orchestrated decision-making framework, the platform enabled real-time moderation at scale while significantly reducing operational costs and manual review effort.",
+    approach:
+      "We designed a multi-agent moderation ecosystem where dedicated AI models analyze different content modalities in parallel. Instead of relying on autonomous agent interactions, we implemented a structured workflow orchestration layer using state-based decisioning to ensure predictable outcomes, low latency, and complete auditability. The system intelligently routes content to the appropriate moderation specialists, aggregates confidence scores, and determines whether content should be approved, acted upon, or escalated for human review. Continuous monitoring and retraining mechanisms were incorporated to adapt to evolving user behavior and emerging content trends.",
+    features: [
+      "Multi-modal moderation for text, images, audio, and video content.",
+      "Intelligent content routing to specialized AI reviewers.",
+      "Real-time policy violation detection and classification.",
+      "Automated decision engine with human-in-the-loop escalation.",
+      "Explainable moderation workflows with full audit trails.",
+      "Adaptive retraining pipeline to combat model drift.",
+      "High-availability, auto-scaling architecture for large-scale platforms.",
+    ],
+    highlights: [
+      "Orchestrated a scalable state-based decision-making layout utilizing LangGraph primitives.",
+      "Quantized core language boundaries using GPTQ techniques to preserve computational headroom.",
+      "Fine-tuned multi-modal classification weights using Parameter-Efficient LoRA adaptation.",
+      "Conducted structured multi-modal processing for cross-category policy enforcement.",
+      "Established automatic canary rollouts alongside runtime audit logging pipelines.",
+    ],
+    impact: [
+      "Processed 1M+ content submissions daily with near real-time moderation.",
+      "Reduced review time from 3 minutes to 87 milliseconds.",
+      "Lowered manual moderation dependency by over 90%.",
+      "Reduced annual moderation costs from $3M to $150K.",
+      "Improved moderation accuracy to 95% and reduced false positives from 8% to 2%.",
+      "Maintained 99.93% platform uptime, handling traffic spikes up to 5× normal volume.",
+    ],
+    techStack: [
+      { group: "Artificial Intelligence", items: ["Llama 2", "LoRA Fine-Tuning", "GPTQ Quantization", "ResNet-50", "Wav2Vec2"] },
+      { group: "Agent Orchestration", items: ["LangGraph", "State-Based Workflow Engine"] },
+      { group: "Backend & Infrastructure", items: ["Python", "FastAPI", "Apache Pulsar"] },
+      { group: "Scalability & Deployment", items: ["Docker", "Load Balancing", "Auto Scaling"] },
+      { group: "Monitoring & Reliability", items: ["A/B Testing", "Canary Deployments", "Audit Logging"] },
+    ],
+    metrics: [
+      { label: "Daily submissions", value: "1M+" },
+      { label: "Review time", value: "3 min → 87 ms" },
+      { label: "Accuracy", value: "95%" },
+    ],
+    star: [
+      "Situation: Single-modality, manual moderation missed cross-modal unsafe content and couldn't scale with platform growth.",
+      "Task: Automate accurate, explainable moderation across text, images, audio, and video in near real time.",
+      "Action: Built a LangGraph state-based multi-agent ecosystem with GPTQ-quantized and LoRA-fine-tuned multi-modal models, canary rollouts, and audit logging on FastAPI + Apache Pulsar.",
+      "Result: Processed 1M+ daily submissions, cut review time from 3 minutes to 87 ms, reached 95% accuracy, lowered manual review 90%+, and cut annual costs from $3M to $150K at 99.93% uptime.",
+    ],
+  },
+  {
+    slug: "speech-to-text-intelligence",
+    title: "Automated Speech-to-Text & Audio Intelligence System",
+    subtitle: "High-fidelity speech recognition and transcription orchestration engine optimized for enterprise workflows.",
+    category: "Speech / ASR",
+    tags: ["Wav2Vec2", "Speech", "FastAPI", "Apache Pulsar", "Docker"],
+    featured: false,
+    tagline:
+      "Developed an asynchronous, dialect-robust speech-to-text pipeline that processes continuous audio streams through tokenized feature extraction, transforming raw audio records into queryable textual datasets.",
+    overview:
+      "Audio documentation often presents challenges in compliance, accessibility, and searchability when locked in raw media formats. This module focused on deploying an intelligent speech-to-text translation and transcription mechanism designed to handle diverse accents, background noises, and conversational dynamics. The pipeline unifies automated features to yield structured texts from acoustic elements in multi-lingual streams.",
+    approach:
+      "We isolated the acoustic engineering pipeline into parallel workflows utilizing tokenized audio feature extraction layers. By utilizing cross-attention and deep recurrent language decoders, the infrastructure maps audio segments into textual representations. The data ingestion layers perform continuous acoustic normalization and background filtration dynamically, routing dense audio packages securely through high-throughput streaming systems to maintain computational efficiency.",
+    features: [
+      "High-fidelity continuous transcription for enterprise media streams.",
+      "Acoustic feature extraction and ambient noise suppression processing.",
+      "Multi-lingual vocabulary handling and dialect-robust decoding layers.",
+      "Automated timestamps and dynamic phrase boundary segmentation.",
+      "Decoupled chunking pipelines enabling reliable microservice scaling.",
+    ],
+    highlights: [
+      "Structured deep recurrent decoding mechanics leveraging automated feature extraction architectures.",
+      "Built dynamic audio segmentation filters to capture exact phrase boundaries across multi-speaker tracks.",
+      "Managed stream transformation states through decoupling components to prevent buffer degradation.",
+      "Deployed multi-lingual tokenization mapping to accommodate diverse vocal accents and dialects.",
+      "Configured real-time sound normalization profiles to filter out ambient structural interference.",
+    ],
+    impact: [
+      "Scaled audio parsing layers across multiple operational channels seamlessly.",
+      "Enabled structural search parameters across large corporate voice records.",
+      "Streamlined transcription pipelines, cutting baseline processing expenses.",
+      "Facilitated rapid content querying from long-form audio data repositories.",
+    ],
+    techStack: [
+      { group: "Audio Intelligence", items: ["Wav2Vec2", "Deep Learning Acoustic Transformers"] },
+      { group: "Backend Frameworks", items: ["Python", "FastAPI", "Async Audio Decoding"] },
+      { group: "Data & Messaging", items: ["Apache Pulsar", "Streaming Ingestion"] },
+      { group: "Containerization", items: ["Docker", "Microservices"] },
+    ],
+    metrics: [
+      { label: "Processing", value: "Async streaming" },
+      { label: "Coverage", value: "Multi-lingual" },
+      { label: "Output", value: "Queryable transcripts" },
+    ],
+    star: [
+      "Situation: Long-form audio was effectively unsearchable and inaccessible while locked in raw media formats.",
+      "Task: Convert continuous, multi-lingual, noisy audio streams into structured, queryable text.",
+      "Action: Built an async tokenized feature-extraction pipeline with deep recurrent decoders, dynamic segmentation, multi-lingual tokenization, and real-time normalization on FastAPI + Apache Pulsar.",
+      "Result: Scaled audio parsing across channels, enabled structured search over large voice records, and cut baseline transcription processing costs.",
+    ],
+  },
+  {
+    slug: "pehnawa-ai",
+    title: "Pehnawa AI – Traditional Indian Attire Recognition Assistant",
+    subtitle: "An AI-powered visual assistant that identifies and explains rare Indian traditional clothing through natural language.",
+    category: "Computer Vision",
+    tags: ["PaliGemma", "VQA", "PEFT", "PyTorch", "Hugging Face", "AWS"],
+    featured: true,
+    tagline:
+      "Built a multimodal AI assistant that recognizes traditional Indian attire from images and provides culturally rich explanations, helping make India's fashion heritage more accessible through conversational AI.",
+    overview:
+      "India's traditional attire varies significantly across regions, communities, and cultural events, making it difficult for users to identify lesser-known garments and understand their historical significance. Pehnawa AI was developed as a multimodal visual question-answering system that can recognize traditional Indian attire from images and provide contextual information about its origin, cultural relevance, and distinguishing characteristics. The solution combines computer vision and language understanding to create an interactive educational experience that helps preserve and promote awareness of India's rich textile and fashion heritage.",
+    approach:
+      "We built a Visual Question Answering (VQA) system by fine-tuning Google's PaliGemma multimodal model on a curated dataset of traditional Indian garments. The model learns to understand both visual information and user questions, enabling it to identify attire and generate informative responses. To improve domain-specific understanding, we created a custom dataset consisting of garment images paired with question-answer examples. Parameter-Efficient Fine-Tuning (PEFT) techniques were used to adapt the model efficiently while minimizing training costs and infrastructure requirements.",
+    features: [
+      "Image-based recognition of traditional Indian attire.",
+      "Visual Question Answering (VQA) capabilities.",
+      "Contextual explanations about garments and their significance.",
+      "Recognition across multiple traditional attire categories.",
+      "Interactive conversational interface for cultural exploration.",
+      "Domain-specific fine-tuned multimodal AI model (PaliGemma).",
+      "Efficient inference and deployment through PEFT optimization.",
+    ],
+    highlights: [
+      "Fine-tuned PaliGemma 3B for domain-specific attire recognition and question answering.",
+      "Curated a dataset spanning 12 traditional attire categories.",
+      "Prepared approximately 50 images per attire class with associated question-answer pairs.",
+      "Implemented PEFT-based fine-tuning to reduce computational requirements while maintaining performance.",
+      "Trained on AWS GPU infrastructure (g6.xlarge) optimized for multimodal model development.",
+      "Enabled simultaneous visual understanding and contextual response generation within a single model.",
+    ],
+    impact: [
+      "Created a scalable AI solution for cultural and educational applications.",
+      "Improved accessibility of traditional fashion knowledge through conversational AI.",
+      "Reduced dependence on manual expert identification.",
+      "Demonstrated effective domain adaptation of multimodal foundation models.",
+      "Established a foundation for museum guides, cultural preservation, and educational assistants.",
+    ],
+    techStack: [
+      { group: "Multimodal AI", items: ["PaliGemma 3B", "Visual Question Answering"] },
+      { group: "Fine-Tuning", items: ["PEFT"] },
+      { group: "Deep Learning", items: ["PyTorch", "Hugging Face Transformers"] },
+      { group: "Infrastructure", items: ["AWS g6.xlarge GPU (~24 GB)"] },
+      { group: "Data Preparation", items: ["Custom Dataset Curation", "Image Annotation", "QA Pair Generation"] },
+    ],
+    metrics: [
+      { label: "Attire categories", value: "12" },
+      { label: "Base model", value: "PaliGemma 3B" },
+      { label: "Fine-tuning", value: "PEFT-optimized" },
+    ],
+    star: [
+      "Situation: Identifying rare traditional Indian attire and its cultural significance required scarce expert knowledge.",
+      "Task: Build a multimodal assistant that recognizes attire from images and explains it conversationally.",
+      "Action: Curated a 12-category dataset and fine-tuned PaliGemma 3B for VQA using PEFT on AWS g6.xlarge GPUs.",
+      "Result: Delivered a scalable cultural/educational assistant that improves access to fashion heritage and reduces reliance on manual expert identification.",
+    ],
+  },
+  {
+    slug: "visual-asset-detection",
+    title: "Visual Asset Detection System",
+    subtitle: "Automating large-scale visual asset recognition and classification through advanced computer vision.",
+    category: "Computer Vision",
+    tags: ["YOLOv11", "PyTorch", "OpenCV", "LabelImg", "DAM"],
+    featured: false,
+    tagline:
+      "Built a custom computer vision solution that automated visual asset tagging across 101 object categories, improving detection accuracy from 42% to 79% and significantly reducing manual effort within Digital Asset Management workflows.",
+    overview:
+      "Managing and organizing large volumes of visual assets can be time-consuming and error-prone when performed manually. This project focused on building an intelligent object detection system capable of identifying and classifying assets across a diverse set of categories. The solution enabled faster asset discovery, improved metadata quality, and reduced manual effort within Digital Asset Management (DAM) workflows.",
+    approach:
+      "We developed a custom object detection pipeline by fine-tuning YOLOv11 on a domain-specific dataset containing 101 object categories. The project involved end-to-end dataset creation, including image collection, annotation, quality validation, and augmentation to improve model generalization. Through iterative experimentation, hyperparameter optimization, and model evaluation, we significantly improved detection performance while ensuring the model remained efficient enough for production deployment.",
+    features: [
+      "Automated object detection and classification across 101 asset categories.",
+      "Custom fine-tuned YOLOv11 model optimized for domain-specific imagery.",
+      "End-to-end dataset creation and annotation workflow.",
+      "Intelligent visual tagging for Digital Asset Management (DAM) systems.",
+      "Data augmentation pipeline to improve robustness and generalization.",
+      "High-performance inference for large-scale image processing.",
+    ],
+    highlights: [
+      "Collected and curated a large-scale image dataset covering 101 distinct object classes.",
+      "Performed image annotation and bounding-box labeling using LabelImg.",
+      "Applied augmentation techniques such as scaling, rotation, cropping, and lighting variations.",
+      "Fine-tuned YOLOv11 on domain-specific data to maximize detection performance.",
+      "Conducted iterative hyperparameter optimization and error analysis to improve accuracy from 42% to 79%.",
+      "Integrated the trained model into a Digital Asset Management workflow for automated tagging.",
+    ],
+    impact: [
+      "Improved object detection accuracy from 42% to 79%.",
+      "Significantly reduced manual image tagging and classification effort.",
+      "Accelerated asset discovery and retrieval within DAM platforms.",
+      "Increased metadata consistency across large visual repositories.",
+      "Established a scalable foundation for future computer vision use cases.",
+    ],
+    techStack: [
+      { group: "Computer Vision & DL", items: ["YOLOv11", "PyTorch", "OpenCV"] },
+      { group: "Data Engineering", items: ["LabelImg", "Dataset Curation", "Annotation Pipelines"] },
+      { group: "Model Optimization", items: ["Data Augmentation", "Hyperparameter Tuning", "Model Evaluation"] },
+      { group: "Backend", items: ["Python"] },
+    ],
+    metrics: [
+      { label: "Detection accuracy", value: "42% → 79%" },
+      { label: "Object categories", value: "101" },
+      { label: "Tagging", value: "Automated for DAM" },
+    ],
+    star: [
+      "Situation: Manual tagging of large visual repositories was slow and produced inconsistent metadata.",
+      "Task: Automate object detection and classification across a broad set of asset categories.",
+      "Action: Built an end-to-end dataset and fine-tuned YOLOv11 across 101 classes with augmentation and iterative hyperparameter tuning, integrated into a DAM workflow.",
+      "Result: Improved detection accuracy from 42% to 79%, cut manual tagging effort, and accelerated asset discovery with more consistent metadata.",
+    ],
+  },
+  {
+    slug: "news-recommendation-engine",
+    title: "Personalized News Recommendation Engine",
+    subtitle: "Delivering relevant, engaging, and personalized content experiences through intelligent recommendation systems.",
+    category: "Recommenders",
+    tags: ["XGBoost", "LightGBM", "Multi-Armed Bandits", "Qdrant", "Kafka", "Redis"],
+    featured: true,
+    tagline:
+      "Built a production-scale news recommendation platform that combines semantic search, machine learning ranking, and reinforcement learning to deliver highly personalized content experiences with millisecond-level response times.",
+    overview:
+      "Modern news platforms must balance content relevance, user engagement, and content discovery across thousands of articles published daily. This project focused on building a large-scale recommendation platform that combines semantic understanding, user behavior analysis, and machine learning-driven ranking to deliver highly personalized news experiences. The system continuously learns from user interactions, adapts to evolving interests, and intelligently balances familiar content with new discoveries.",
+    approach:
+      "We designed a multi-stage recommendation architecture that combines content-based intelligence with behavioral personalization. Every published article is enriched with metadata, topic information, and semantic embeddings to create a rich understanding of content. User interactions such as clicks, reading behavior, and engagement signals are continuously processed to build dynamic interest profiles. Recommendations are generated from multiple sources-semantic similarity, user preferences, trending content, location relevance, and editorial priorities-before being ranked using machine learning models and refined through reinforcement learning. Results are cached and served through a low-latency infrastructure delivering personalized content in milliseconds.",
+    features: [
+      "Personalized article recommendations based on user interests and reading behavior.",
+      "Semantic content discovery using vector similarity search.",
+      "Real-time user profile generation from engagement signals.",
+      "Hybrid recommendation strategy combining multiple candidate sources.",
+      "Machine learning-based ranking for relevance optimization.",
+      "Reinforcement learning layer for balancing exploration and personalization.",
+      "Low-latency recommendation serving through intelligent caching.",
+    ],
+    highlights: [
+      "Built an end-to-end recommendation pipeline spanning ingestion, candidate generation, ranking, and serving.",
+      "Generated semantic article embeddings and stored them in Qdrant for similarity-based recommendations.",
+      "Created dynamic user interest profiles from click, read-completion, and engagement events.",
+      "Implemented ML ranking models using engagement and behavioral features (XGBoost / LightGBM).",
+      "Introduced a Multi-Armed Bandit framework to balance personalization with content exploration.",
+      "Reduced recommendation latency through Redis caching, enabling responses within 10–20 milliseconds.",
+    ],
+    impact: [
+      "Increased content discoverability across large article catalogs.",
+      "Improved user engagement through highly personalized recommendations.",
+      "Enhanced article consumption and session duration.",
+      "Reduced recommendation response times from 500+ ms to 10–20 ms.",
+      "Enabled continuous adaptation to changing user interests.",
+      "Established a scalable recommendation foundation supporting millions of interactions.",
+    ],
+    techStack: [
+      { group: "Recommendation & ML", items: ["XGBoost", "LightGBM", "Multi-Armed Bandits"] },
+      { group: "Vector & Semantic", items: ["BGE Embeddings", "E5 Embeddings", "SBERT", "Qdrant"] },
+      { group: "Data & Streaming", items: ["Apache Kafka", "Feature Engineering"] },
+      { group: "Databases", items: ["ScyllaDB", "MongoDB", "Redis"] },
+      { group: "Backend & Infra", items: ["Python", "FastAPI", "API Gateway", "Caching Layer"] },
+    ],
+    metrics: [
+      { label: "Daily interactions", value: "10M+" },
+      { label: "Strategy", value: "Semantic + ML + RL" },
+      { label: "Exploration strategy", value: "Multi-Armed Bandit" },
+    ],
+    star: [
+      "Situation: Delivering relevant, engaging news across huge daily catalogs and shifting interests was hard to do at low latency.",
+      "Task: Build a personalized recommendation platform balancing relevance, engagement, and discovery in real time.",
+      "Action: Built a multi-stage pipeline with Qdrant semantic search, Kafka-driven user profiles, XGBoost/LightGBM ranking, a Multi-Armed Bandit exploration layer, and Redis caching.",
+      "Result: Cut recommendation latency from 500+ ms to 10–20 ms, improved engagement and discovery, and scaled to millions of user interactions.",
+    ],
+  },
+  {
+    slug: "ai-marketing-content",
+    title: "AI Marketing Content & Image Captioning Generator",
+    subtitle: "Transforming images into engaging, platform-ready marketing content through multimodal AI.",
+    category: "GenAI / LLM",
+    tags: ["BLIP", "Mistral", "Phi-3.5", "OCR", "FastAPI", "Multimodal"],
+    featured: false,
+    tagline:
+      "Developed an OCR-aware multimodal content pipeline combining BLIP and Mistral to translate static visual elements into platform-optimized text copy and structural media captions in seconds.",
+    overview:
+      "Creating compelling marketing content requires more than simply describing an image. Brands need captions that reflect context, tone, audience preferences, and platform-specific communication styles. This project focused on building an AI-powered content generation platform that converts static images into ready-to-publish marketing assets, including social media posts, branding copy, personalized content, and visual insights. By combining image understanding, text extraction, and advanced language generation, the system enables businesses and creators to generate high-quality marketing content in seconds while maintaining consistency across channels.",
+    approach:
+      "We designed a multimodal content generation pipeline that separates image understanding from content creation. The visual layer first analyzes the image, identifies key objects, extracts embedded text, and understands the overall context. This structured understanding is then passed to specialized language models that generate content tailored to different business objectives and communication styles. Structured prompting techniques were implemented, allowing the system to generate content optimized for social media engagement, brand storytelling, personalized marketing, and visual data interpretation.",
+    features: [
+      "Automated image-to-content generation.",
+      "Multiple content styles including social media, branding, and personalized marketing.",
+      "Intelligent extraction of text, slogans, product names, and pricing from images (OCR-aware).",
+      "Platform-specific content generation for Instagram, LinkedIn, and X (Twitter).",
+      "Automatic hashtag and keyword recommendations.",
+      "Context-aware caption generation that captures image intent and mood.",
+      "Visual insight generation for infographic and graph-based content.",
+    ],
+    highlights: [
+      "Built a multimodal pipeline combining BLIP for image understanding and Mistral for contextual content generation.",
+      "Generated multiple content formats: social captions, branding copy, personalized marketing, and visual insights.",
+      "Implemented OCR-aware workflows to incorporate text, slogans, product names, and promotional information.",
+      "Utilized structured prompting techniques to ensure predictable, platform-specific outputs.",
+      "Leveraged Phi-3.5 for graph and infographic interpretation, generating insights from visual data.",
+      "Designed persona-driven content generation to adapt tone and style to marketing objectives.",
+    ],
+    impact: [
+      "Reduced content creation time from minutes to seconds.",
+      "Accelerated social media campaign preparation.",
+      "Improved consistency across marketing channels.",
+      "Enabled scalable content generation without proportional creative effort.",
+      "Increased productivity for marketing and content teams.",
+      "Created a reusable foundation for AI-assisted digital marketing workflows.",
+    ],
+    techStack: [
+      { group: "Multimodal AI", items: ["BLIP", "Mistral"] },
+      { group: "Language Models", items: ["Mistral", "Phi-3.5"] },
+      { group: "Prompt Engineering", items: ["Structured Prompting", "Persona-Based Prompting"] },
+      { group: "NLP", items: ["Caption Generation", "Content Personalization", "Hashtag Generation"] },
+      { group: "Backend", items: ["Python", "FastAPI"] },
+    ],
+    metrics: [
+      { label: "Content creation", value: "Minutes → seconds" },
+      { label: "Channels", value: "Instagram, LinkedIn, X" },
+      { label: "Awareness", value: "OCR-aware" },
+    ],
+    star: [
+      "Situation: Marketing teams needed contextual, platform-specific content from images, not generic captions, and creation was slow.",
+      "Task: Generate consistent, ready-to-publish marketing assets from images at scale.",
+      "Action: Built a BLIP + Mistral multimodal pipeline with OCR-aware, structured, persona-based prompting and Phi-3.5 for graph/infographic insights.",
+      "Result: Cut content creation from minutes to seconds, improved cross-channel consistency, and boosted marketing team productivity.",
+    ],
+  },
+];
