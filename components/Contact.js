@@ -5,16 +5,34 @@ import { site } from "@/data/site";
 import SectionHeading from "./SectionHeading";
 
 export default function Contact() {
-  const [sent, setSent] = useState(false);
+  const [status, setStatus] = useState("idle");
 
-  // No backend required: composes a mailto with the form contents.
-  function handleSubmit(e) {
+  async function handleSubmit(e) {
     e.preventDefault();
-    const f = new FormData(e.currentTarget);
-    const subject = encodeURIComponent(`Portfolio contact from ${f.get("name")}`);
-    const body = encodeURIComponent(`${f.get("message")}\n\n- ${f.get("name")} (${f.get("email")})`);
-    window.location.href = `mailto:${site.email}?subject=${subject}&body=${body}`;
-    setSent(true);
+    setStatus("submitting");
+
+    const formData = new FormData(e.currentTarget);
+    const payload = Object.fromEntries(formData.entries());
+
+    try {
+      const response = await fetch("/api/contact", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+        },
+        body: JSON.stringify(payload),
+      });
+
+      if (!response.ok) {
+        throw new Error("Submission failed");
+      }
+
+      setStatus("success");
+      e.currentTarget.reset();
+    } catch (error) {
+      console.error(error);
+      setStatus("error");
+    }
   }
 
   return (
@@ -27,11 +45,11 @@ export default function Contact() {
         />
 
         <div className="card p-6 sm:p-8">
-          {sent ? (
+          {status === "success" ? (
             <div className="flex flex-col items-center py-8 text-center">
               <CheckCircle2 className="text-brand" size={38} />
-              <h3 className="mt-4 text-lg font-semibold text-ink">Your mail client is opening…</h3>
-              <p className="mt-2 text-sm text-muted">If it didn't, email me at {site.email}.</p>
+              <h3 className="mt-4 text-lg font-semibold text-ink">Message sent successfully</h3>
+              <p className="mt-2 text-sm text-muted">Thanks for reaching out. I&apos;ll get back to you soon.</p>
             </div>
           ) : (
             <form onSubmit={handleSubmit} className="space-y-4">
@@ -40,8 +58,11 @@ export default function Contact() {
                 <Field name="email" label="Email" type="email" />
               </div>
               <Field name="message" label="Message" textarea />
-              <button type="submit" className="btn-primary w-full">
-                <Send size={15} /> Send message
+              {status === "error" && (
+                <p className="text-sm text-red-600">Something went wrong while sending your message. Please email me directly at {site.email}.</p>
+              )}
+              <button type="submit" className="btn-primary w-full" disabled={status === "submitting"}>
+                <Send size={15} /> {status === "submitting" ? "Sending..." : "Send message"}
               </button>
             </form>
           )}
