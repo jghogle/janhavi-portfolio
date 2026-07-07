@@ -11,7 +11,7 @@ export const site = {
   url: "https://janhavighogle.com",
   email: "janhavi.ghogle@gmail.com",
   location: "India",
-  resume: "/Janhavi-Ghogle-Resume.pdf",
+  resume: "/Janhavi_Ghogle_Resume.pdf",
   socials: {
     github: "https://github.com/jghogle",
     linkedin: "https://www.linkedin.com/in/janhavi-ghogle/",
