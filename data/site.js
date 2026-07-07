@@ -92,11 +92,10 @@ export const experience = [
 
 // Swap `url` for real credential links as they become available.
 export const certifications = [
-  { name: "Microsoft Azure AI Fundamentals (AI-900)", issuer: "Microsoft", year: "2024", url: "#" },
-  { name: "Microsoft Azure Fundamentals (AZ-900)", issuer: "Microsoft", year: "2024", url: "#" },
-  { name: "Generative AI with LLMs", issuer: "DeepLearning.AI / Coursera", year: "2024", url: "#" },
-  { name: "Prompt Engineering for Developers", issuer: "DeepLearning.AI", year: "2024", url: "#" },
-  { name: "Machine Learning Specialization", issuer: "DeepLearning.AI / Stanford", year: "2023", url: "#" },
+  { name: "Microsoft Azure AI Fundamentals (AI-900)", issuer: "Microsoft", year: "2022", url: "https://drive.google.com/file/d/11VX4C73GLKuokopDoFWGpdFMUSpnGnvo/view?usp=drive_link" },
+  { name: "AI Agents and Agentic AI in Python: Powered by Generative AI", issuer: "Vanderbilt University (Coursera)", year: "2026", url: "https://coursera.org/verify/specialization/A2IAD0YZPJ9X" },
+  { name: "Generative AI with LLMs", issuer: "DeepLearning.AI (Coursera)", year: "2026", url: "https://coursera.org/verify/48HUB90EJ3TQ" },
+  { name: "Prompt Engineering for ChatGPT", issuer: "Vanderbilt University (Coursera)", year: "2024", url: "https://coursera.org/verify/321V7T9B5PZX" },
 ];
 
 // Placeholder blog posts - swap links for real articles as you publish.

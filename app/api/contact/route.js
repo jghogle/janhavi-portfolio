@@ -1,4 +1,3 @@
-import nodemailer from "nodemailer";
 import { site } from "@/data/site";
 
 export async function POST(request) {
@@ -10,28 +9,39 @@ export async function POST(request) {
       return Response.json({ error: "Missing required fields" }, { status: 400 });
     }
 
-    const transporter = nodemailer.createTransport({
-      host: process.env.SMTP_HOST,
-      port: Number(process.env.SMTP_PORT || 587),
-      secure: false,
-      auth: {
-        user: process.env.SMTP_USER,
-        pass: process.env.SMTP_PASS,
+    if (!process.env.RESEND_API_KEY) {
+      return Response.json(
+        { error: "Resend is not configured. Add RESEND_API_KEY and RESEND_FROM in your environment." },
+        { status: 500 }
+      );
+    }
+
+    const recipient = process.env.RESEND_TO || site.email;
+    const sender = process.env.RESEND_FROM || process.env.RESEND_TO || "onboarding@resend.dev";
+
+    const response = await fetch("https://api.resend.com/emails", {
+      method: "POST",
+      headers: {
+        Authorization: `Bearer ${process.env.RESEND_API_KEY}`,
+        "Content-Type": "application/json",
       },
+      body: JSON.stringify({
+        from: sender,
+        to: [recipient],
+        reply_to: email,
+        subject: `Portfolio contact from ${name}`,
+        html: `<p>${message.replace(/\n/g, "<br />")}</p><p><strong>From:</strong> ${name} &lt;${email}&gt;</p>`,
+      }),
     });
 
-    await transporter.sendMail({
-      from: process.env.SMTP_FROM || process.env.SMTP_USER,
-      to: site.email,
-      replyTo: email,
-      subject: `Portfolio contact from ${name}`,
-      text: `${message}\n\nFrom: ${name} <${email}>`,
-      html: `<p>${message.replace(/\n/g, "<br />")}</p><p><strong>From:</strong> ${name} &lt;${email}&gt;</p>`,
-    });
+    if (!response.ok) {
+      const errorData = await response.json().catch(() => ({}));
+      throw new Error(errorData.message || "Resend delivery failed");
+    }
 
     return Response.json({ success: true });
   } catch (error) {
     console.error("Contact form error:", error);
-    return Response.json({ error: "Failed to send message" }, { status: 500 });
+    return Response.json({ error: error.message || "Failed to send message" }, { status: 500 });
   }
 }
